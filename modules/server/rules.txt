@@ -1,0 +1,39 @@
+Request: 
+
+POST /rooms
+
+{
+    userId: UserId;
+    localDescription: unknown;
+}
+
+Response:
+
+201
+{
+    roomId: RoomId;
+    expiration: Date;
+    expirationToConnect: Date
+}
+
+204
+
+___________________________________________________
+
+Request: 
+
+GET /room/RoomId?userId=UserId&owner=true
+
+Response:
+
+204
+
+200
+{
+    peerDescription: unknown;
+    peerId: UserId;
+}
+
+404
+
+____________________________________________________
