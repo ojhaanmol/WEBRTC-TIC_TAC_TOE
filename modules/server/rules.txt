@@ -22,7 +22,7 @@ ___________________________________________________
 
 Request: 
 
-GET /room/RoomId?userId=UserId&owner=true
+GET /room/{RoomId}
 
 Response:
 
@@ -30,10 +30,28 @@ Response:
 
 200
 {
-    peerDescription: unknown;
-    peerId: UserId;
+    hostId: UserId;
+    hostDescription: LocalDescription
+    expiration: Date;
+    hasParticipant: Boolean
 }
 
 404
 
 ____________________________________________________
+
+
+Request: 
+
+POST /room/{RoomId}/join
+
+{
+    userId: UserId;
+    localDescription: LocalDescription
+}
+
+Response:
+
+201
+
+404
